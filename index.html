@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Olerra — Where employers come to you</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFFFFF;
+  --fill:#F1F5EF;
+  --panel:#F7F9F5;
+  --card:#FFFFFF;
+  --ink:#192821;
+  --ink-soft:#4C5E54;
+  --ink-faint:#7C8C82;
+  --line:#E0E6DA;
+  --line-soft:#EAEFE5;
+  --mist:#EBF1E7;
+  --sage:#5C7C6B;
+  --sage-deep:#284237;
+  --evergreen:#1F362C;
+  --clay:#D5876B;
+  --clay-deep:#B4654A;
+  --verified:#2E7D6B;
+  --verified-bg:#E2F0EA;
+  --amber:#BD8A2E;
+  --amber-bg:#F6EED9;
+  --shadow:0 1px 2px rgba(25,40,33,.04),0 8px 24px rgba(25,40,33,.06);
+  --shadow-lg:0 2px 4px rgba(25,40,33,.05),0 18px 48px rgba(25,40,33,.10);
+  --r:14px;
+  --r-sm:9px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Inter',system-ui,sans-serif;
+  background:var(--bg);color:var(--ink);
+  line-height:1.55;-webkit-font-smoothing:antialiased;
+  font-size:15.5px;
+}
+h1,h2,h3,h4{font-family:'Fraunces',Georgia,serif;font-weight:600;line-height:1.08;letter-spacing:-.01em}
+.mono{font-family:'Space Mono',monospace}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+img{max-width:100%}
+.wrap{max-width:1140px;margin:0 auto;padding:0 28px}
+.hidden{display:none !important}
+
+/* ---------- demo banner ---------- */
+.demobar{
+  background:var(--evergreen);color:#D8E6DC;font-size:12.5px;
+  text-align:center;padding:7px 16px;letter-spacing:.02em;
+  font-family:'Space Mono',monospace;
+}
+.demobar b{color:#fff}
+
+/* ---------- top nav ---------- */
+.nav{
+  position:sticky;top:0;z-index:40;background:rgba(244,246,241,.86);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
+}
+.nav-inner{display:flex;align-items:center;gap:20px;height:64px}
+.brand{display:flex;align-items:center;gap:9px;font-family:'Fraunces';font-weight:600;font-size:21px;letter-spacing:-.02em}
+.brand .leaf{width:26px;height:26px;flex:none}
+.brand small{font-family:'Space Mono';font-size:9.5px;letter-spacing:.18em;color:var(--sage);text-transform:uppercase;font-weight:700;align-self:flex-start;margin-top:4px}
+.nav-spacer{flex:1}
+.nav-links{display:flex;gap:26px;align-items:center}
+.nav-links a{font-size:14.5px;color:var(--ink-soft);font-weight:500}
+.nav-links a:hover{color:var(--ink)}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;justify-content:center;
+  padding:10px 18px;border-radius:999px;font-weight:600;font-size:14.5px;
+  transition:.16s;white-space:nowrap;border:1.5px solid transparent;
+}
+.btn-primary{background:var(--sage-deep);color:#fff}
+.btn-primary:hover{background:var(--evergreen)}
+.btn-clay{background:var(--clay);color:#fff}
+.btn-clay:hover{background:var(--clay-deep)}
+.btn-ghost{border-color:var(--line);color:var(--ink);background:var(--card)}
+.btn-ghost:hover{border-color:var(--sage);color:var(--sage-deep)}
+.btn-sm{padding:7px 14px;font-size:13px}
+.btn-block{width:100%}
+
+/* ---------- hero ---------- */
+.hero{padding:86px 0 64px;position:relative;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:56px;align-items:center}
+.eyebrow{
+  font-family:'Space Mono';font-size:12px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--sage);font-weight:700;display:inline-flex;align-items:center;gap:9px;margin-bottom:22px;
+}
+.eyebrow::before{content:"";width:26px;height:1.5px;background:var(--sage)}
+.hero h1{font-size:62px;letter-spacing:-.025em;margin-bottom:22px}
+.hero h1 .turn{color:var(--clay);font-style:italic;font-weight:500}
+.hero .tagline{font-family:'Fraunces';font-style:italic;font-size:20px;color:var(--sage-deep);margin:-8px 0 20px;font-weight:500}
+.hero p.lede{font-size:19px;color:var(--ink-soft);max-width:30em;margin-bottom:30px;line-height:1.5}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:26px}
+.hero-trust{display:flex;gap:22px;flex-wrap:wrap;font-size:13px;color:var(--ink-faint);font-weight:500}
+.hero-trust span{display:flex;align-items:center;gap:7px}
+.hero-trust svg{flex:none}
+
+/* reversal card visual (signature) */
+.reversal{
+  background:var(--card);border:1px solid var(--line);border-radius:20px;
+  box-shadow:var(--shadow-lg);padding:24px;position:relative;
+}
+.reversal .rv-label{font-family:'Space Mono';font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:14px}
+.rv-row{display:flex;align-items:center;gap:13px;padding:13px;border-radius:12px;background:var(--fill);margin-bottom:11px;border:1px solid var(--line-soft)}
+.rv-row.you{background:var(--verified-bg);border-color:#C7E4D8}
+.rv-av{width:42px;height:42px;border-radius:11px;flex:none;display:flex;align-items:center;justify-content:center;font-family:'Fraunces';font-weight:600;color:#fff;font-size:17px}
+.rv-meta{flex:1;min-width:0}
+.rv-meta b{font-size:14.5px;display:block;font-weight:600}
+.rv-meta span{font-size:12.5px;color:var(--ink-faint)}
+.rv-arrow{font-family:'Space Mono';font-size:11px;color:var(--clay);font-weight:700;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.rv-yes{background:var(--sage-deep);color:#fff;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:600}
+.hero-blob{position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(92,124,107,.13),transparent 68%);top:-160px;right:-160px;z-index:-1}
+
+/* ---------- logo strip ---------- */
+.settings-strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--mist)}
+.settings-strip .wrap{display:flex;align-items:center;gap:30px;padding-top:18px;padding-bottom:18px;flex-wrap:wrap}
+.settings-strip .lab{font-family:'Space Mono';font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-faint);font-weight:700}
+.settings-strip .pill{font-size:13.5px;font-weight:600;color:var(--sage-deep);display:flex;align-items:center;gap:8px}
+.settings-strip .dot{width:6px;height:6px;border-radius:50%;background:var(--clay)}
+
+/* ---------- sections ---------- */
+.section{padding:78px 0}
+.section-head{max-width:42em;margin-bottom:46px}
+.section-head .eyebrow{margin-bottom:16px}
+.section-head h2{font-size:40px;letter-spacing:-.02em;margin-bottom:14px}
+.section-head p{font-size:17px;color:var(--ink-soft)}
+.alt{background:var(--panel)}
+
+/* differentiators */
+.diff-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.diff{background:var(--fill);border:1px solid var(--line);border-radius:var(--r);padding:26px 26px 24px;position:relative;transition:.18s}
+.alt .diff{background:var(--fill)}
+.diff:hover{border-color:var(--sage);transform:translateY(-2px)}
+.diff .ic{width:46px;height:46px;border-radius:12px;background:var(--mist);display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.diff h3{font-size:21px;margin-bottom:8px}
+.diff p{font-size:14.5px;color:var(--ink-soft)}
+.diff .vs{font-family:'Space Mono';font-size:11px;color:var(--clay-deep);margin-top:12px;display:block;font-weight:700}
+
+/* AI value pillars */
+.value{padding:82px 0}
+.value-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.vcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px 26px;position:relative;transition:.2s;box-shadow:var(--shadow);overflow:hidden}
+.vcard::after{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--sage),var(--clay));opacity:0;transition:.2s}
+.vcard:hover{border-color:var(--sage);transform:translateY(-3px);box-shadow:var(--shadow-lg)}
+.vcard:hover::after{opacity:1}
+.vcard .vtop{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.vcard .vic{width:52px;height:52px;border-radius:14px;background:var(--mist);display:flex;align-items:center;justify-content:center}
+.ai-chip{font-family:'Space Mono';font-size:10px;font-weight:700;letter-spacing:.08em;color:var(--sage-deep);background:var(--verified-bg);border:1px solid #C7E4D8;padding:4px 9px;border-radius:999px;display:inline-flex;align-items:center;gap:5px}
+.free-chip{background:var(--clay);color:#fff;border-color:var(--clay)}
+.vcard .vnum{font-family:'Space Mono';font-size:11px;letter-spacing:.14em;color:var(--clay);font-weight:700;margin-bottom:8px;display:block}
+.vcard h3{font-size:22px;margin-bottom:9px;letter-spacing:-.01em}
+.vcard p{font-size:14.5px;color:var(--ink-soft);margin-bottom:16px}
+.vcard .vlist{list-style:none;border-top:1px solid var(--line-soft);padding-top:14px}
+.vcard .vlist li{font-size:13.5px;color:var(--ink-soft);display:flex;align-items:flex-start;gap:9px;margin-bottom:8px}
+.vcard .vlist li:last-child{margin-bottom:0}
+.vcard .vlist svg{flex:none;margin-top:2px}
+
+/* how it works */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;counter-reset:step}
+.step{position:relative;padding-top:8px}
+.step .num{font-family:'Space Mono';font-size:13px;font-weight:700;color:var(--clay);letter-spacing:.1em;margin-bottom:14px;display:block}
+.step h3{font-size:22px;margin-bottom:9px}
+.step p{font-size:14.5px;color:var(--ink-soft)}
+.step .line{height:1.5px;background:var(--line);margin-bottom:18px;position:relative}
+.step .line::after{content:"";position:absolute;left:0;top:-2px;width:38px;height:4px;border-radius:2px;background:var(--clay)}
+
+/* pricing honesty band */
+.honesty{background:var(--evergreen);color:#E5EFE6;border-radius:22px;padding:48px 50px;display:grid;grid-template-columns:1.1fr 1fr;gap:44px;align-items:center}
+.honesty .eyebrow{color:#9DBBA8}
+.honesty .eyebrow::before{background:#9DBBA8}
+.honesty h2{color:#fff;font-size:34px;margin-bottom:14px}
+.honesty p{color:#C3D5C8;font-size:16px}
+.honesty .cmp{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.13);border-radius:14px;padding:22px 24px}
+.honesty .cmp-row{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:14.5px}
+.honesty .cmp-row:last-child{border-bottom:none}
+.honesty .cmp-row .ko{color:#E89C82;font-family:'Space Mono';font-size:12.5px}
+.honesty .cmp-row .ok{color:#9FD9BC;font-weight:600;font-family:'Space Mono';font-size:12.5px}
+
+/* footer */
+.foot{background:var(--evergreen);color:#A9C0B0;padding:54px 0 34px}
+.foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:36px;margin-bottom:36px}
+.foot .brand{color:#fff;margin-bottom:14px}
+.foot p{font-size:14px;max-width:24em;color:#90A998}
+.foot h5{color:#fff;font-family:'Inter';font-size:12px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:14px;font-weight:700}
+.foot ul{list-style:none}
+.foot li{margin-bottom:9px;font-size:14px}
+.foot li a:hover{color:#fff}
+.foot-base{border-top:1px solid rgba(255,255,255,.1);padding-top:22px;display:flex;justify-content:space-between;font-size:12.5px;color:#83A18C;font-family:'Space Mono'}
+
+/* ============ LOGIN CHOOSER ============ */
+.auth{min-height:calc(100vh - 96px);display:flex;align-items:center;justify-content:center;padding:54px 20px}
+.auth-inner{max-width:920px;width:100%}
+.auth h2{font-size:38px;text-align:center;margin-bottom:10px}
+.auth .sub{text-align:center;color:var(--ink-soft);margin-bottom:40px;font-size:16.5px}
+.auth-cards{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.auth-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:32px;box-shadow:var(--shadow);transition:.18s}
+.auth-card:hover{box-shadow:var(--shadow-lg);transform:translateY(-2px)}
+.auth-card .role-ic{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;margin-bottom:18px}
+.auth-card h3{font-size:24px;margin-bottom:6px}
+.auth-card .role-sub{color:var(--ink-soft);font-size:14.5px;margin-bottom:22px;min-height:42px}
+.field{margin-bottom:13px}
+.field label{display:block;font-size:12.5px;font-weight:600;color:var(--ink-soft);margin-bottom:6px}
+.field input{width:100%;padding:11px 13px;border:1.5px solid var(--line);border-radius:10px;font-family:inherit;font-size:14.5px;background:var(--fill)}
+.field input:focus{outline:none;border-color:var(--sage)}
+.demo-hint{font-family:'Space Mono';font-size:11px;color:var(--ink-faint);margin-top:14px;text-align:center}
+
+/* ============ APP SHELL ============ */
+.appbar{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:40}
+.appbar-inner{display:flex;align-items:center;gap:8px;height:62px}
+.app-nav{display:flex;gap:4px;margin-left:18px}
+.app-nav button{padding:8px 15px;border-radius:9px;font-size:14px;font-weight:500;color:var(--ink-soft);display:flex;align-items:center;gap:8px;transition:.14s}
+.app-nav button:hover{background:var(--mist)}
+.app-nav button.on{background:var(--mist);color:var(--sage-deep);font-weight:600}
+.app-nav .badge{background:var(--clay);color:#fff;font-size:10px;font-weight:700;border-radius:999px;padding:1px 6px;font-family:'Space Mono'}
+.app-right{margin-left:auto;display:flex;align-items:center;gap:14px}
+.who{display:flex;align-items:center;gap:10px;font-size:13.5px}
+.who .av{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff;font-family:'Fraunces';font-weight:600;font-size:14px}
+.who b{font-weight:600;display:block;line-height:1.2}
+.who span{color:var(--ink-faint);font-size:12px}
+.signout{font-size:13px;color:var(--ink-faint);font-weight:500}
+.signout:hover{color:var(--clay-deep)}
+
+.app-body{max-width:1140px;margin:0 auto;padding:34px 28px 80px}
+.page-head{margin-bottom:26px}
+.page-head h1{font-size:32px;margin-bottom:6px;letter-spacing:-.02em}
+.page-head p{color:var(--ink-soft);font-size:15.5px}
+
+/* stat cards */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:30px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.stat .k{font-family:'Space Mono';font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:8px}
+.stat .v{font-family:'Fraunces';font-size:30px;font-weight:600;letter-spacing:-.02em}
+.stat .v small{font-size:14px;color:var(--ink-faint);font-family:'Inter';font-weight:500}
+.stat .d{font-size:12.5px;color:var(--sage);margin-top:4px;font-weight:500}
+
+/* generic card */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+.card-pad{padding:22px 24px}
+.card-head{display:flex;align-items:center;justify-content:space-between;padding:18px 24px;border-bottom:1px solid var(--line-soft)}
+.card-head h3{font-size:19px}
+.section-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:22px}
+
+/* job list */
+.toolbar{display:flex;gap:10px;align-items:center;margin-bottom:18px;flex-wrap:wrap}
+.search{flex:1;min-width:200px;position:relative}
+.search input{width:100%;padding:10px 13px 10px 38px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);font-family:inherit;font-size:14px}
+.search input:focus{outline:none;border-color:var(--sage)}
+.search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%)}
+.filter{padding:9px 13px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);font-size:13.5px;font-weight:500;color:var(--ink-soft)}
+.filter.on{background:var(--sage-deep);color:#fff;border-color:var(--sage-deep)}
+
+.joblist{display:flex;flex-direction:column;gap:14px}
+.job{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px 24px;transition:.16s;box-shadow:var(--shadow)}
+.job:hover{border-color:var(--sage);box-shadow:var(--shadow-lg)}
+.job-top{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;margin-bottom:12px}
+.job-title{font-family:'Fraunces';font-size:21px;font-weight:600;margin-bottom:5px;letter-spacing:-.01em}
+.job-emp{font-size:13.5px;color:var(--ink-soft);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.disc-tag{font-family:'Space Mono';font-size:11px;font-weight:700;letter-spacing:.04em;padding:3px 9px;border-radius:6px;background:var(--mist);color:var(--sage-deep)}
+.job-pay{text-align:right;white-space:nowrap}
+.job-pay .amt{font-family:'Fraunces';font-size:22px;font-weight:600}
+.job-pay .per{font-size:12px;color:var(--ink-faint);font-family:'Space Mono'}
+.job-tags{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.tg{font-size:12px;font-weight:500;color:var(--ink-soft);background:var(--fill);border:1px solid var(--line-soft);padding:4px 10px;border-radius:999px;display:flex;align-items:center;gap:6px}
+.tg.setting{background:var(--verified-bg);border-color:#C7E4D8;color:var(--verified)}
+.job-desc{font-size:14px;color:var(--ink-soft);margin-bottom:14px;line-height:1.55}
+.job-foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line-soft);padding-top:14px}
+.job-status{font-size:12.5px;font-family:'Space Mono';display:flex;align-items:center;gap:7px;color:var(--sage)}
+.live-dot{width:7px;height:7px;border-radius:50%;background:var(--verified);box-shadow:0 0 0 3px var(--verified-bg)}
+.job-actions{display:flex;gap:8px}
+
+/* candidate / clinician cards (employer browse) */
+.cand-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.cand{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;box-shadow:var(--shadow);transition:.16s}
+.cand:hover{border-color:var(--sage);box-shadow:var(--shadow-lg)}
+.cand-top{display:flex;gap:14px;margin-bottom:14px}
+.cand .av{width:54px;height:54px;border-radius:13px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-family:'Fraunces';font-weight:600;font-size:21px}
+.cand h3{font-size:19px;margin-bottom:2px}
+.cand .role{font-size:13px;color:var(--ink-soft)}
+.cand .loc{font-size:12.5px;color:var(--ink-faint);font-family:'Space Mono';margin-top:3px}
+.verbar{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}
+.vchip{font-family:'Space Mono';font-size:10.5px;font-weight:700;letter-spacing:.03em;padding:4px 9px;border-radius:6px;display:flex;align-items:center;gap:5px}
+.vchip.ok{background:var(--verified-bg);color:var(--verified)}
+.vchip.warn{background:var(--amber-bg);color:var(--amber)}
+.cand-specs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:16px}
+.cand-specs .sp{font-size:12px;color:var(--ink-soft);background:var(--fill);border:1px solid var(--line-soft);padding:3px 9px;border-radius:999px}
+
+/* ============ CLINICIAN PROFILE (the resume / credential) ============ */
+.profile-grid{display:grid;grid-template-columns:340px 1fr;gap:26px;align-items:start}
+.cred{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow-lg);overflow:hidden;position:sticky;top:84px}
+.cred-banner{background:linear-gradient(135deg,var(--sage-deep),var(--evergreen));height:78px;position:relative}
+.cred-banner .seal{position:absolute;right:16px;top:16px;font-family:'Space Mono';font-size:9.5px;letter-spacing:.12em;color:#9FD9BC;display:flex;align-items:center;gap:6px;background:rgba(0,0,0,.18);padding:5px 9px;border-radius:7px}
+.cred-av{width:84px;height:84px;border-radius:18px;border:4px solid var(--card);margin:-44px auto 0;display:flex;align-items:center;justify-content:center;color:#fff;font-family:'Fraunces';font-weight:600;font-size:34px;box-shadow:var(--shadow)}
+.cred-body{padding:14px 24px 24px;text-align:center}
+.cred-body h2{font-size:25px;margin-bottom:3px}
+.cred-body .cr-role{font-size:14px;color:var(--ink-soft);margin-bottom:3px}
+.cred-body .cr-loc{font-family:'Space Mono';font-size:12px;color:var(--ink-faint);margin-bottom:16px}
+.open-pill{display:inline-flex;align-items:center;gap:8px;background:var(--verified-bg);color:var(--verified);font-size:12.5px;font-weight:600;padding:6px 14px;border-radius:999px;margin-bottom:20px}
+.cred-verify{text-align:left;border-top:1px solid var(--line-soft);padding-top:18px}
+.cred-verify .vh{font-family:'Space Mono';font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:14px;display:flex;align-items:center;gap:8px;justify-content:space-between}
+.vline{display:flex;align-items:center;gap:11px;padding:9px 0;border-bottom:1px solid var(--line-soft)}
+.vline:last-child{border-bottom:none}
+.vline .vic{width:30px;height:30px;border-radius:8px;background:var(--verified-bg);display:flex;align-items:center;justify-content:center;flex:none}
+.vline .vic.amber{background:var(--amber-bg)}
+.vline .vmeta{flex:1;min-width:0}
+.vline .vmeta b{font-size:13px;display:block;font-weight:600}
+.vline .vmeta span{font-family:'Space Mono';font-size:11px;color:var(--ink-faint)}
+.vline .vstat{font-family:'Space Mono';font-size:10px;font-weight:700;color:var(--verified);text-transform:uppercase;letter-spacing:.04em}
+.vline .vstat.amber{color:var(--amber)}
+
+.profile-main > .card{margin-bottom:20px}
+.about p{font-size:15px;color:var(--ink-soft);line-height:1.65}
+.exp{display:flex;gap:16px;padding:18px 0;border-bottom:1px solid var(--line-soft)}
+.exp:last-child{border-bottom:none;padding-bottom:0}
+.exp:first-child{padding-top:0}
+.exp .ribbon{width:42px;flex:none;text-align:center}
+.exp .ribbon .yr{font-family:'Space Mono';font-size:11px;color:var(--clay);font-weight:700}
+.exp .ico{width:42px;height:42px;border-radius:11px;background:var(--mist);display:flex;align-items:center;justify-content:center;flex:none}
+.exp .ex-body h4{font-family:'Fraunces';font-size:17px;font-weight:600;margin-bottom:2px}
+.exp .ex-body .ex-emp{font-size:13.5px;color:var(--ink-soft);margin-bottom:8px}
+.exp .ex-body .ex-emp .yr{font-family:'Space Mono';font-size:11.5px;color:var(--ink-faint)}
+.exp .ex-body ul{margin:0;padding-left:18px;font-size:13.5px;color:var(--ink-soft)}
+.exp .ex-body li{margin-bottom:4px}
+.chips{display:flex;gap:9px;flex-wrap:wrap}
+.chip{font-size:13px;font-weight:500;color:var(--sage-deep);background:var(--mist);padding:6px 13px;border-radius:999px}
+.pref-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pref{background:var(--fill);border:1px solid var(--line-soft);border-radius:11px;padding:14px 16px}
+.pref .pk{font-family:'Space Mono';font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:5px}
+.pref .pv{font-size:14.5px;font-weight:600;color:var(--ink)}
+
+/* clinician-side AI value styles */
+.cli-value{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:26px}
+.cvcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;box-shadow:var(--shadow);position:relative}
+.cvcard .cvtop{display:flex;align-items:center;gap:11px;margin-bottom:12px}
+.cvcard .cvic{width:40px;height:40px;border-radius:11px;background:var(--mist);display:flex;align-items:center;justify-content:center;flex:none}
+.cvcard .cvttl{font-family:'Fraunces';font-size:16px;font-weight:600;line-height:1.1}
+.cvcard .cvttl small{display:block;font-family:'Space Mono';font-size:9.5px;letter-spacing:.06em;color:var(--sage);text-transform:uppercase;font-weight:700;margin-top:3px}
+.cvcard .cvstat{font-size:13px;color:var(--ink-soft);margin-bottom:12px}
+.cvcard .cvstat b{color:var(--verified);font-weight:600}
+.cvcard .cvcta{font-size:12.5px;font-weight:600;color:var(--sage-deep);display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.cvcard .cvcta:hover{color:var(--clay-deep)}
+.cvcard .free-tag{position:absolute;top:16px;right:16px;font-family:'Space Mono';font-size:9px;font-weight:700;letter-spacing:.06em;color:#fff;background:var(--clay);padding:3px 8px;border-radius:999px}
+
+/* AI interview panel on profile */
+.interview{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.interview .screen{width:150px;height:96px;border-radius:12px;background:linear-gradient(140deg,var(--sage-deep),var(--evergreen));flex:none;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.interview .screen .play{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.92);display:flex;align-items:center;justify-content:center}
+.interview .screen .dur{position:absolute;bottom:8px;right:8px;font-family:'Space Mono';font-size:9.5px;color:#fff;background:rgba(0,0,0,.35);padding:2px 6px;border-radius:5px}
+.interview .iv-meta{flex:1;min-width:180px}
+.interview .iv-meta b{font-size:15px;font-weight:600;display:block;margin-bottom:4px}
+.interview .iv-meta p{font-size:13.5px;color:var(--ink-soft);margin-bottom:10px}
+.iv-shared{font-family:'Space Mono';font-size:11px;color:var(--verified);display:flex;align-items:center;gap:7px}
+
+/* CEU course list */
+.ceu-note{font-size:13px;color:var(--ink-soft);margin-bottom:16px}
+.ceu{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--line-soft)}
+.ceu:last-child{border-bottom:none;padding-bottom:0}
+.ceu:first-child{padding-top:0}
+.ceu .cic{width:38px;height:38px;border-radius:10px;background:var(--mist);display:flex;align-items:center;justify-content:center;flex:none}
+.ceu .cbody{flex:1;min-width:0}
+.ceu .cbody b{font-size:14.5px;font-weight:600}
+.ceu .cbody .crec{font-family:'Space Mono';font-size:9.5px;font-weight:700;letter-spacing:.04em;color:var(--sage-deep);background:var(--verified-bg);padding:2px 7px;border-radius:5px;margin-left:8px}
+.ceu .cbody div{font-size:12.5px;color:var(--ink-faint);margin-top:3px}
+.ceu .cright{text-align:right;white-space:nowrap}
+.ceu .cdone{font-family:'Space Mono';font-size:11px;color:var(--verified);font-weight:700;display:flex;align-items:center;gap:5px;justify-content:flex-end}
+.ceu .cbar{width:110px;height:6px;border-radius:999px;background:var(--fill);overflow:hidden;margin-top:8px}
+.ceu .cbar i{display:block;height:100%;background:var(--sage);border-radius:999px}
+.ceu .cfree{background:var(--sage-deep);color:#fff;font-size:11.5px;font-weight:600;padding:6px 13px;border-radius:999px;cursor:pointer}
+
+/* ===== inbound interest (clinician inbox) ===== */
+.interest{display:flex;flex-direction:column;gap:16px}
+.suitor{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px 24px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.suitor.is-new{border-color:#C7E4D8}
+.suitor.is-new::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--clay)}
+.suitor-top{display:flex;gap:14px;align-items:flex-start;margin-bottom:14px}
+.suitor .emp-av{width:48px;height:48px;border-radius:12px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-family:'Fraunces';font-weight:600;font-size:19px}
+.suitor .st-meta{flex:1;min-width:0}
+.suitor .st-meta .pursue{font-family:'Space Mono';font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--clay-deep);font-weight:700;margin-bottom:4px}
+.suitor .st-meta h4{font-size:19px;font-family:'Fraunces';font-weight:600;margin-bottom:2px}
+.suitor .st-meta .emp{font-size:13.5px;color:var(--ink-soft)}
+.suitor .when{font-family:'Space Mono';font-size:11px;color:var(--ink-faint);white-space:nowrap}
+.suitor .msg{background:var(--fill);border:1px solid var(--line-soft);border-radius:12px;padding:14px 16px;font-size:14px;color:var(--ink-soft);line-height:1.6;margin-bottom:14px;position:relative}
+.suitor .msg .from{font-weight:600;color:var(--ink);font-size:12.5px;display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.suitor .msg .from .human{font-family:'Space Mono';font-size:10px;background:var(--verified-bg);color:var(--verified);padding:2px 7px;border-radius:5px;letter-spacing:.04em;font-weight:700}
+.suitor .offer-row{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:16px}
+.suitor .offer-row .o{font-size:13px}
+.suitor .offer-row .o .ok2{font-family:'Space Mono';font-size:10px;color:var(--ink-faint);display:block;text-transform:uppercase;letter-spacing:.06em;margin-bottom:2px}
+.suitor .offer-row .o .ov{font-weight:600;color:var(--ink);font-family:'Fraunces';font-size:16px}
+.suitor-actions{display:flex;gap:10px;align-items:center;border-top:1px solid var(--line-soft);padding-top:16px}
+.tapyes{background:var(--sage-deep);color:#fff;padding:11px 22px;border-radius:999px;font-weight:600;font-size:14.5px;display:flex;align-items:center;gap:9px;transition:.16s}
+.tapyes:hover{background:var(--evergreen)}
+.passbtn{color:var(--ink-faint);font-size:13.5px;font-weight:500;padding:11px 16px}
+.passbtn:hover{color:var(--clay-deep)}
+.matched{background:var(--verified-bg);color:var(--verified);padding:11px 20px;border-radius:999px;font-weight:600;font-size:14px;display:flex;align-items:center;gap:9px}
+
+/* modal */
+.modal-bg{position:fixed;inset:0;background:rgba(25,40,33,.5);backdrop-filter:blur(3px);z-index:90;display:flex;align-items:center;justify-content:center;padding:24px}
+.modal{background:var(--card);border-radius:18px;max-width:460px;width:100%;padding:34px;text-align:center;box-shadow:var(--shadow-lg)}
+.modal .mic{width:64px;height:64px;border-radius:18px;background:var(--verified-bg);display:flex;align-items:center;justify-content:center;margin:0 auto 18px}
+.modal h3{font-size:25px;margin-bottom:10px}
+.modal p{color:var(--ink-soft);font-size:15px;margin-bottom:24px}
+.modal .modal-emp{font-weight:600;color:var(--ink)}
+
+.empty{text-align:center;padding:60px 20px;color:var(--ink-faint)}
+.empty h3{font-size:22px;color:var(--ink-soft);margin-bottom:8px}
+
+/* toast */
+.toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(120px);background:var(--evergreen);color:#fff;padding:13px 22px;border-radius:999px;font-size:14px;font-weight:500;box-shadow:var(--shadow-lg);z-index:100;transition:.3s;display:flex;align-items:center;gap:10px}
+.toast.show{transform:translateX(-50%) translateY(0)}
+
+@media(max-width:920px){
+  .hero-grid,.section-grid,.profile-grid,.honesty,.foot-grid{grid-template-columns:1fr}
+  .diff-grid,.steps,.stats,.cand-grid,.auth-cards,.pref-grid{grid-template-columns:1fr}
+  .hero h1{font-size:44px}
+  .nav-links{display:none}
+  .reversal{margin-top:10px}
+  .app-nav button span.lbl{display:none}
+  .stats{grid-template-columns:1fr 1fr}
+  .honesty{padding:32px}
+}
+</style>
+</head>
+<body>
+
+<!-- ============================ MARKETING SITE ============================ -->
+<div id="view-landing">
+  <div class="demobar">DEMO PROTOTYPE · <b>Olerra</b> · any email + password signs you in &nbsp;·&nbsp; pick a side below</div>
+  <nav class="nav"><div class="wrap nav-inner">
+    <a class="brand" href="#" onclick="go('landing');return false">
+      <svg class="leaf" viewBox="0 0 32 32" fill="none"><path d="M16 28C16 28 4 22 4 12C4 7 7 4 11 4C13.5 4 15 5.5 16 7.5C17 5.5 18.5 4 21 4C25 4 28 7 28 12C28 22 16 28 16 28Z" fill="#5C7C6B"/><path d="M16 26V9" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><path d="M16 15C16 15 13 13 11 14M16 19C16 19 19 17 21 18" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg>
+      Olerra
+    </a>
+    <div class="nav-spacer"></div>
+    <div class="nav-links">
+      <a href="#how">How it works</a>
+      <a href="#value">How we help</a>
+      <a href="#diff">Why Olerra</a>
+      <a href="#pricing">Pricing</a>
+    </div>
+    <button class="btn btn-ghost btn-sm" onclick="go('login')">Sign in</button>
+    <button class="btn btn-primary btn-sm" onclick="go('login')">Build your profile</button>
+  </div></nav>
+
+  <!-- HERO -->
+  <header class="hero"><div class="hero-blob"></div><div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">The reverse marketplace for clinicians</span>
+      <h1>Stop applying.<br>Get <span class="turn">pursued.</span></h1>
+      <p class="tagline">Peace of mind, one clinician at a time.</p>
+      <p class="lede">Build one verified profile. Real employers reach out to you. You tap yes. No applications sent into the void, no agency middleman, and a real person always replies.</p>
+      <div class="hero-cta">
+        <button class="btn btn-primary" onclick="go('login')">I'm a clinician&nbsp;→</button>
+        <button class="btn btn-clay" onclick="go('login')">I'm hiring clinicians&nbsp;→</button>
+      </div>
+      <div class="hero-trust">
+        <span>${ic('check')} License + CEU verified</span>
+        <span>${ic('chat')} No ghosting, guaranteed</span>
+        <span>${ic('tag')} No recruiter cut</span>
+      </div>
+    </div>
+    <div class="reversal">
+      <div class="rv-label">The old way ↓ vs. Olerra ↓</div>
+      <div class="rv-row"><div class="rv-av" style="background:#9AA89F">JS</div><div class="rv-meta"><b>Job seeker</b><span>applies to 40 postings · hears back from 2</span></div></div>
+      <div style="text-align:center;font-family:'Space Mono';font-size:11px;color:var(--ink-faint);margin:6px 0 13px">— we flip it —</div>
+      <div class="rv-row you"><div class="rv-av" style="background:var(--sage-deep)">YOU</div><div class="rv-meta"><b>You, verified</b><span>5 employers reached out this week</span></div><div class="rv-yes">Tap yes</div></div>
+      <div class="rv-row"><div class="rv-av" style="background:var(--clay)">WS</div><div class="rv-meta"><b>Willowbrook Senior Living</b><span>Memory Care · reaching out</span></div><div class="rv-arrow">pursuing →</div></div>
+      <div class="rv-row"><div class="rv-av" style="background:#6E8FA6">PC</div><div class="rv-meta"><b>Pinewood Community Hospital</b><span>Med-Surg · reaching out</span></div><div class="rv-arrow">pursuing →</div></div>
+    </div>
+  </div></header>
+
+  <!-- SETTINGS STRIP -->
+  <div class="settings-strip" id="settings"><div class="wrap">
+    <span class="lab">General healthcare hiring</span>
+    <span class="pill"><span class="dot"></span>Senior care</span>
+    <span class="pill"><span class="dot"></span>Home health</span>
+    <span class="pill"><span class="dot"></span>Post-acute &amp; rehab</span>
+    <span class="pill"><span class="dot"></span>Outpatient</span>
+    <span class="pill"><span class="dot"></span>Hospitals</span>
+    <span class="pill"><span class="dot"></span>Every clinical role, every care setting</span>
+  </div></div>
+
+  <!-- HOW OLERRA ADDS VALUE -->
+  <section class="value" id="value"><div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">How Olerra adds value</span>
+      <h2>AI does the heavy lifting. You get peace of mind.</h2>
+      <p>Three things Olerra automates so clinicians move faster, spend nothing, and get trusted at a glance — while a real person still holds the relationship.</p>
+    </div>
+    <div class="value-grid">
+      <div class="vcard">
+        <div class="vtop"><div class="vic">${ic('video',26,'#5C7C6B')}</div><span class="ai-chip">${ic('spark',11,'#2E7D6B')} AI-POWERED</span></div>
+        <span class="vnum">VALUE 01</span>
+        <h3>AI-guided interviews</h3>
+        <p>Answer a smart, structured interview once. Olerra's AI runs it on your schedule — no phone tag — and shares it with every employer who reaches out.</p>
+        <ul class="vlist">
+          <li>${ic('check',15,'#2E7D6B')} Interview one time, reuse it everywhere</li>
+          <li>${ic('check',15,'#2E7D6B')} Employers watch instead of scheduling screens</li>
+          <li>${ic('check',15,'#2E7D6B')} A real person still handles the offer</li>
+        </ul>
+      </div>
+      <div class="vcard">
+        <div class="vtop"><div class="vic">${ic('book',26,'#5C7C6B')}</div><span class="ai-chip free-chip">${ic('spark',11,'#fff')} FREE · AI</span></div>
+        <span class="vnum">VALUE 02</span>
+        <h3>Free, AI-driven CEUs</h3>
+        <p>Keep your license current at no cost. Olerra's AI recommends the right continuing-education units for your role and tracks every hour toward your cycle.</p>
+        <ul class="vlist">
+          <li>${ic('check',15,'#2E7D6B')} $0 — CEUs are always free for clinicians</li>
+          <li>${ic('check',15,'#2E7D6B')} AI picks courses matched to your specialty</li>
+          <li>${ic('check',15,'#2E7D6B')} Hours count automatically toward renewal</li>
+        </ul>
+      </div>
+      <div class="vcard">
+        <div class="vtop"><div class="vic">${ic('scan',26,'#5C7C6B')}</div><span class="ai-chip">${ic('spark',11,'#2E7D6B')} AI-POWERED</span></div>
+        <span class="vnum">VALUE 03</span>
+        <h3>AI verification &amp; screening</h3>
+        <p>Olerra's AI verifies your license, checks CEU and compliance status, and screens credentials continuously — so employers trust your profile the moment they open it.</p>
+        <ul class="vlist">
+          <li>${ic('check',15,'#2E7D6B')} License, CEU &amp; compliance checked automatically</li>
+          <li>${ic('check',15,'#2E7D6B')} Continuous re-screening keeps it live</li>
+          <li>${ic('check',15,'#2E7D6B')} Verified badge employers can rely on</li>
+        </ul>
+      </div>
+    </div>
+  </div></section>
+
+  <!-- HOW IT WORKS -->
+  <section class="section" id="how"><div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">How Olerra works</span>
+      <h2>One profile. Then the offers come to you.</h2>
+      <p>You'll never fill out the same application twice, and you'll never wonder if someone read it.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="line"></div><span class="num">STEP 01</span><h3>Build one verified profile</h3><p>Add your license, specialties, and what you're looking for. We verify your license, CEU hours, and compliance status so employers trust it at a glance.</p></div>
+      <div class="step"><div class="line"></div><span class="num">STEP 02</span><h3>Employers reach out to you</h3><p>Hospitals, senior care, home health, and outpatient employers see your verified profile and send real interest — with the role, pay, and shift spelled out upfront.</p></div>
+      <div class="step"><div class="line"></div><span class="num">STEP 03</span><h3>You tap yes</h3><p>Interested? Tap yes and a real person — not a bot — picks up the conversation. Not a fit? Pass with one tap. Either way, nobody gets ghosted.</p></div>
+    </div>
+  </div></section>
+
+  <!-- DIFFERENTIATORS -->
+  <section class="section alt" id="diff"><div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Why Olerra is different</span>
+      <h2>The proven model, built more human.</h2>
+      <p>We run the same reverse-marketplace mechanic that already works at scale — and we sand off the parts clinicians hate.</p>
+    </div>
+    <div class="diff-grid">
+      <div class="diff"><div class="ic">${ic('grid')}</div><h3>Every setting, hospitals included</h3><p>Not a nurse-only hospital tool. Senior care, home health, post-acute, outpatient, and hospitals — across RN, LPN, NP, APRN, PT, OT, and ST.</p><span class="vs">→ More disciplines, more settings, one place</span></div>
+      <div class="diff"><div class="ic">${ic('chat')}</div><h3>A real person replies</h3><p>AI runs the interviews, CEUs, and verification in the background to make us fast. A real human still holds the relationship out front — and no one gets ghosted.</p><span class="vs">→ Fast like a machine, human like a friend</span></div>
+      <div class="diff"><div class="ic">${ic('shield')}</div><h3>Verified trust, upfront</h3><p>Your license plus live CEU and compliance status, verified by us, so an employer trusts your profile the moment they open it.</p><span class="vs">→ Credentials checked before the first hello</span></div>
+      <div class="diff"><div class="ic">${ic('tag')}</div><h3>No middleman markup</h3><p>No agency cut, no recruiter taking a slice of your pay. Transparent pricing for employers. Clean and honest, not a staffing agency.</p><span class="vs">→ The offer you see is the offer you get</span></div>
+    </div>
+  </div></section>
+
+  <!-- PRICING HONESTY -->
+  <section class="section" id="pricing"><div class="wrap">
+    <div class="honesty">
+      <div>
+        <span class="eyebrow">Honest pricing</span>
+        <h2>No agency cut. No surprises.</h2>
+        <p>Clinicians never pay a cent. Employers pay a flat, transparent subscription — never a percentage of your pay. The number you're offered is the number you take home.</p>
+      </div>
+      <div class="cmp">
+        <div class="cmp-row"><span>Recruiter / agency cut</span><span class="ko">$0</span></div>
+        <div class="cmp-row"><span>Cost to clinicians</span><span class="ko">$0 always</span></div>
+        <div class="cmp-row"><span>Employer pricing</span><span class="ok">flat &amp; transparent</span></div>
+        <div class="cmp-row"><span>Reply guarantee</span><span class="ok">human, no ghosting</span></div>
+      </div>
+    </div>
+  </div></section>
+
+  <!-- FOOTER -->
+  <footer class="foot"><div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="brand" style="color:#fff">
+          <svg class="leaf" viewBox="0 0 32 32" fill="none"><path d="M16 28C16 28 4 22 4 12C4 7 7 4 11 4C13.5 4 15 5.5 16 7.5C17 5.5 18.5 4 21 4C25 4 28 7 28 12C28 22 16 28 16 28Z" fill="#9FD9BC"/><path d="M16 26V9" stroke="#1F362C" stroke-width="1.6" stroke-linecap="round"/></svg>
+          Olerra
+        </div>
+        <p><em style="color:#C3D5C8;font-family:'Fraunces';font-style:italic">Peace of mind, one clinician at a time.</em><br>The reverse marketplace where employers pursue verified clinicians — general healthcare hiring across every care setting.</p>
+      </div>
+      <div><h5>Clinicians</h5><ul><li><a href="#" onclick="go('login');return false">Build your profile</a></li><li><a href="#how">How it works</a></li><li><a href="#">Verification</a></li><li><a href="#">No-ghosting promise</a></li></ul></div>
+      <div><h5>Employers</h5><ul><li><a href="#" onclick="go('login');return false">Start hiring</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#settings">Settings we serve</a></li><li><a href="#">Verified profiles</a></li></ul></div>
+      <div><h5>Company</h5><ul><li><a href="#">About</a></li><li><a href="#">Careers</a></li><li><a href="#">Compliance</a></li><li><a href="#">Contact</a></li></ul></div>
+    </div>
+    <div class="foot-base"><span>© 2026 Olerra, Inc. · Confidential prototype</span><span>Clinicians never apply into the void.</span></div>
+  </div></footer>
+</div>
+
+<!-- ============================ LOGIN CHOOSER ============================ -->
+<div id="view-login" class="hidden">
+  <div class="demobar">DEMO PROTOTYPE · <b>Olerra</b> · this is a mockup — any email and password will sign you in</div>
+  <nav class="nav"><div class="wrap nav-inner">
+    <a class="brand" href="#" onclick="go('landing');return false">
+      <svg class="leaf" viewBox="0 0 32 32" fill="none"><path d="M16 28C16 28 4 22 4 12C4 7 7 4 11 4C13.5 4 15 5.5 16 7.5C17 5.5 18.5 4 21 4C25 4 28 7 28 12C28 22 16 28 16 28Z" fill="#5C7C6B"/><path d="M16 26V9" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg>
+      Olerra
+    </a>
+    <div class="nav-spacer"></div>
+    <button class="btn btn-ghost btn-sm" onclick="go('landing')">← Back to home</button>
+  </div></nav>
+  <div class="auth"><div class="auth-inner">
+    <h2>Welcome to Olerra</h2>
+    <p class="sub">Pick your side. This is a live demo — sign in with anything.</p>
+    <div class="auth-cards">
+      <div class="auth-card">
+        <div class="role-ic" style="background:var(--verified-bg)">${ic('shield',24,'#2E7D6B')}</div>
+        <h3>I'm a clinician</h3>
+        <p class="role-sub">See your verified profile and the employers reaching out to you right now.</p>
+        <div class="field"><label>Email</label><input type="email" placeholder="m.delgado@email.com" value="m.delgado@email.com"></div>
+        <div class="field"><label>Password</label><input type="password" placeholder="••••••••" value="demo1234"></div>
+        <button class="btn btn-primary btn-block" onclick="enter('clinician')" style="margin-top:8px">Sign in as clinician</button>
+        <p class="demo-hint">demo · loads Maria Delgado, RN</p>
+      </div>
+      <div class="auth-card">
+        <div class="role-ic" style="background:var(--clay);"><span style="color:#fff">${ic('grid',24,'#fff')}</span></div>
+        <h3>I'm an employer</h3>
+        <p class="role-sub">Post roles, browse verified clinicians, and reach out — no recruiter in between.</p>
+        <div class="field"><label>Work email</label><input type="email" placeholder="hiring@willowbrook.care" value="hiring@willowbrook.care"></div>
+        <div class="field"><label>Password</label><input type="password" placeholder="••••••••" value="demo1234"></div>
+        <button class="btn btn-clay btn-block" onclick="enter('employer')" style="margin-top:8px">Sign in as employer</button>
+        <p class="demo-hint">demo · loads Willowbrook Senior Living</p>
+      </div>
+    </div>
+  </div></div>
+</div>
+
+<!-- ============================ EMPLOYER APP ============================ -->
+<div id="view-employer" class="hidden">
+  <div class="appbar"><div class="wrap appbar-inner">
+    <a class="brand" href="#" onclick="go('landing');return false" style="font-size:19px">
+      <svg class="leaf" viewBox="0 0 32 32" fill="none" style="width:23px;height:23px"><path d="M16 28C16 28 4 22 4 12C4 7 7 4 11 4C13.5 4 15 5.5 16 7.5C17 5.5 18.5 4 21 4C25 4 28 7 28 12C28 22 16 28 16 28Z" fill="#5C7C6B"/></svg>
+      Olerra
+    </a>
+    <div class="app-nav" id="emp-nav">
+      <button class="on" data-tab="emp-dash" onclick="empTab('emp-dash')">${ic('home',17)}<span class="lbl">Dashboard</span></button>
+      <button data-tab="emp-jobs" onclick="empTab('emp-jobs')">${ic('doc',17)}<span class="lbl">My postings</span></button>
+      <button data-tab="emp-cand" onclick="empTab('emp-cand')">${ic('users',17)}<span class="lbl">Find clinicians</span></button>
+      <button data-tab="emp-msgs" onclick="empTab('emp-msgs')">${ic('chat',17)}<span class="lbl">Conversations</span> <span class="badge">3</span></button>
+    </div>
+    <div class="app-right">
+      <div class="who"><div class="av" style="background:var(--clay)">WS</div><div><b>Willowbrook</b><span>Employer · Senior Care</span></div></div>
+      <button class="signout" onclick="go('landing')">Sign out</button>
+    </div>
+  </div></div>
+  <div class="app-body">
+    <!-- DASHBOARD -->
+    <div id="emp-dash">
+      <div class="page-head"><h1>Good morning, Willowbrook</h1><p>You're pursuing verified clinicians directly — no agency, no markup. Here's where things stand.</p></div>
+      <div class="stats">
+        <div class="stat"><div class="k">Live postings</div><div class="v">6</div><div class="d">across 4 settings</div></div>
+        <div class="stat"><div class="k">Clinicians reached out to</div><div class="v">18</div><div class="d">all verified</div></div>
+        <div class="stat"><div class="k">Tapped yes</div><div class="v">3 <small>this week</small></div><div class="d">conversation open</div></div>
+        <div class="stat"><div class="k">Avg. human reply</div><div class="v">2.4<small>hr</small></div><div class="d">no ghosting</div></div>
+      </div>
+      <div class="section-grid">
+        <div class="card">
+          <div class="card-head"><h3>Verified clinicians for your open roles</h3><button class="btn btn-ghost btn-sm" onclick="empTab('emp-cand')">View all</button></div>
+          <div class="card-pad" id="dash-cands"></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3>Recently tapped yes</h3></div>
+          <div class="card-pad" style="display:flex;flex-direction:column;gap:14px">
+            <div style="display:flex;gap:12px;align-items:center"><div class="rv-av" style="background:var(--sage-deep);width:38px;height:38px;border-radius:10px">MD</div><div style="flex:1"><b style="font-size:14px">Maria Delgado, RN</b><div style="font-size:12.5px;color:var(--ink-faint)">RN · Memory Care · tapped yes 1h ago</div></div><span class="matched" style="padding:6px 12px;font-size:12px">Matched</span></div>
+            <div style="display:flex;gap:12px;align-items:center"><div class="rv-av" style="background:#6E8FA6;width:38px;height:38px;border-radius:10px">RT</div><div style="flex:1"><b style="font-size:14px">Renée Thomas, LPN</b><div style="font-size:12.5px;color:var(--ink-faint)">LPN · Skilled Nursing · tapped yes 3h ago</div></div><span class="matched" style="padding:6px 12px;font-size:12px">Matched</span></div>
+            <div style="display:flex;gap:12px;align-items:center"><div class="rv-av" style="background:#B07CB0;width:38px;height:38px;border-radius:10px">DO</div><div style="flex:1"><b style="font-size:14px">Devon Okafor, PT</b><div style="font-size:12.5px;color:var(--ink-faint)">PT · Home Health · tapped yes yesterday</div></div><span class="matched" style="padding:6px 12px;font-size:12px">Matched</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MY POSTINGS -->
+    <div id="emp-jobs" class="hidden">
+      <div class="page-head" style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:14px">
+        <div><h1>My postings</h1><p>Roles you've posted across every discipline and setting. Verified clinicians can see these and you can reach out to anyone who fits.</p></div>
+        <button class="btn btn-clay">+ Post a role</button>
+      </div>
+      <div class="toolbar">
+        <div class="search">${ic('search',16,'#7C8C82')}<input placeholder="Search titles, settings, disciplines…" oninput="filterJobs(this.value)"></div>
+        <button class="filter on" data-f="all" onclick="jobFilter('all')">All settings</button>
+        <button class="filter" data-f="Senior Care" onclick="jobFilter('Senior Care')">Senior care</button>
+        <button class="filter" data-f="Home Health" onclick="jobFilter('Home Health')">Home health</button>
+        <button class="filter" data-f="Post-Acute" onclick="jobFilter('Post-Acute')">Post-acute</button>
+        <button class="filter" data-f="Outpatient" onclick="jobFilter('Outpatient')">Outpatient</button>
+        <button class="filter" data-f="Hospital" onclick="jobFilter('Hospital')">Hospital</button>
+      </div>
+      <div class="joblist" id="joblist"></div>
+    </div>
+
+    <!-- FIND CLINICIANS -->
+    <div id="emp-cand" class="hidden">
+      <div class="page-head"><h1>Find clinicians</h1><p>Every profile is verified — license, CEU, and compliance checked by Olerra. Find a fit, then reach out. <b>You pursue them.</b></p></div>
+      <div class="toolbar">
+        <div class="search">${ic('search',16,'#7C8C82')}<input placeholder="Search discipline, specialty, location…"></div>
+        <button class="filter on">All disciplines</button>
+        <button class="filter">RN</button><button class="filter">LPN</button><button class="filter">NP / APRN</button><button class="filter">PT / OT / ST</button>
+      </div>
+      <div class="cand-grid" id="candgrid"></div>
+    </div>
+
+    <!-- CONVERSATIONS -->
+    <div id="emp-msgs" class="hidden">
+      <div class="page-head"><h1>Conversations</h1><p>When a clinician taps yes, a real person on your team picks it up. We promise them no ghosting — keep replies flowing.</p></div>
+      <div class="joblist">
+        <div class="job"><div class="job-top"><div style="display:flex;gap:13px;align-items:center"><div class="rv-av" style="background:var(--sage-deep)">MD</div><div><div class="job-title" style="font-size:18px">Maria Delgado, RN</div><div class="job-emp">re: RN — Memory Care · tapped yes 1h ago</div></div></div><span class="job-status"><span class="live-dot"></span>Awaiting your reply</span></div><div class="job-desc" style="margin:0">Maria tapped yes on your Memory Care role. She's asked about your dementia-care ratios and weekend rotation. <b>Reply due in 2.4 hrs to keep your no-ghosting standing.</b></div><div class="job-actions" style="margin-top:14px"><button class="btn btn-primary btn-sm">Reply now</button><button class="btn btn-ghost btn-sm">View profile</button></div></div>
+        <div class="job"><div class="job-top"><div style="display:flex;gap:13px;align-items:center"><div class="rv-av" style="background:#6E8FA6">RT</div><div><div class="job-title" style="font-size:18px">Renée Thomas, LPN</div><div class="job-emp">re: LPN — Skilled Nursing · tapped yes 3h ago</div></div></div><span class="job-status" style="color:var(--ink-faint)">You replied · scheduling a call</span></div><div class="job-desc" style="margin:0">Call confirmed for Thursday 10am. Renée wants to confirm the shift differential before signing.</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================ CLINICIAN APP ============================ -->
+<div id="view-clinician" class="hidden">
+  <div class="appbar"><div class="wrap appbar-inner">
+    <a class="brand" href="#" onclick="go('landing');return false" style="font-size:19px">
+      <svg class="leaf" viewBox="0 0 32 32" fill="none" style="width:23px;height:23px"><path d="M16 28C16 28 4 22 4 12C4 7 7 4 11 4C13.5 4 15 5.5 16 7.5C17 5.5 18.5 4 21 4C25 4 28 7 28 12C28 22 16 28 16 28Z" fill="#5C7C6B"/></svg>
+      Olerra
+    </a>
+    <div class="app-nav" id="cli-nav">
+      <button class="on" data-tab="cli-inbox" onclick="cliTab('cli-inbox')">${ic('chat',17)}<span class="lbl">Reaching out to you</span> <span class="badge" id="inbox-badge">3</span></button>
+      <button data-tab="cli-profile" onclick="cliTab('cli-profile')">${ic('id',17)}<span class="lbl">My profile</span></button>
+    </div>
+    <div class="app-right">
+      <div class="who"><div class="av" style="background:var(--sage-deep)">MD</div><div><b>Maria Delgado</b><span>RN, BSN · Verified</span></div></div>
+      <button class="signout" onclick="go('landing')">Sign out</button>
+    </div>
+  </div></div>
+  <div class="app-body">
+
+    <!-- INBOX: employers reaching out -->
+    <div id="cli-inbox">
+      <div class="page-head"><h1>Employers are reaching out to you</h1><p>You built one profile — now the offers come to you. Read what's on the table, then tap yes. A real person replies, and you'll never be ghosted.</p></div>
+      <div class="cli-value">
+        <div class="cvcard">
+          <div class="cvtop"><div class="cvic">${ic('video',21,'#5C7C6B')}</div><div class="cvttl">AI interview<small>Recorded once</small></div></div>
+          <div class="cvstat"><b>On file</b> · shared with 3 employers who reached out</div>
+          <div class="cvcta" onclick="toast('Opening your AI interview — review or re-record anytime.')">${ic('spark',13,'#284237')} Review your interview</div>
+        </div>
+        <div class="cvcard">
+          <span class="free-tag">FREE</span>
+          <div class="cvtop"><div class="cvic">${ic('book',21,'#5C7C6B')}</div><div class="cvttl">Free CEUs<small>AI-recommended</small></div></div>
+          <div class="cvstat"><b>12 hrs earned</b> · your 2026 cycle is complete</div>
+          <div class="cvcta" onclick="cliTab('cli-profile')">${ic('spark',13,'#284237')} Browse free courses</div>
+        </div>
+        <div class="cvcard">
+          <div class="cvtop"><div class="cvic">${ic('scan',21,'#5C7C6B')}</div><div class="cvttl">AI verification<small>Always on</small></div></div>
+          <div class="cvstat"><b>3 of 4 checks live</b> · background renewal in review</div>
+          <div class="cvcta" onclick="cliTab('cli-profile')">${ic('spark',13,'#284237')} View verification</div>
+        </div>
+      </div>
+      <div class="stats" style="grid-template-columns:repeat(3,1fr)">
+        <div class="stat"><div class="k">Reaching out now</div><div class="v" id="stat-open">3</div><div class="d">all verified employers</div></div>
+        <div class="stat"><div class="k">You tapped yes</div><div class="v" id="stat-yes">0</div><div class="d">conversations open</div></div>
+        <div class="stat"><div class="k">Applications you sent</div><div class="v">0</div><div class="d">that's the whole point</div></div>
+      </div>
+      <div class="interest" id="interest"></div>
+    </div>
+
+    <!-- PROFILE / RESUME -->
+    <div id="cli-profile" class="hidden">
+      <div class="page-head"><h1>My verified profile</h1><p>This is what employers see. One profile, verified once, working for you everywhere. You're not an application — you're a credential.</p></div>
+      <div class="profile-grid">
+        <!-- credential card -->
+        <aside class="cred">
+          <div class="cred-banner"><div class="seal">${ic('shield',12,'#9FD9BC')} OLERRA VERIFIED</div></div>
+          <div class="cred-av" style="background:linear-gradient(140deg,#7AA38C,#33503F)">MD</div>
+          <div class="cred-body">
+            <h2>Maria Delgado</h2>
+            <div class="cr-role">RN, BSN · Geriatric &amp; Memory Care</div>
+            <div class="cr-loc">Atlanta, GA · open to ≤ 25 mi</div>
+            <div class="open-pill">${ic('check',14,'#2E7D6B')} Open to be reached out to</div>
+            <div class="cred-verify">
+              <div class="vh"><span>${ic('spark',11,'#7C8C82')} AI verification &amp; screening</span><span style="color:var(--verified)">3 of 4 live</span></div>
+              <div class="vline"><div class="vic">${ic('check',15,'#2E7D6B')}</div><div class="vmeta"><b>RN License — GA</b><span>#RN-2207841 · exp 2027-08</span></div><span class="vstat">Verified</span></div>
+              <div class="vline"><div class="vic">${ic('check',15,'#2E7D6B')}</div><div class="vmeta"><b>CEU hours</b><span>30 / 30 hrs · cycle 2026</span></div><span class="vstat">Current</span></div>
+              <div class="vline"><div class="vic">${ic('check',15,'#2E7D6B')}</div><div class="vmeta"><b>Compliance</b><span>BLS · ACLS · TB · clear</span></div><span class="vstat">Clear</span></div>
+              <div class="vline"><div class="vic amber">${ic('clock',15,'#BD8A2E')}</div><div class="vmeta"><b>Background check</b><span>renewal in progress</span></div><span class="vstat amber">In&nbsp;review</span></div>
+            </div>
+          </div>
+        </aside>
+        <!-- main -->
+        <div class="profile-main">
+          <div class="card"><div class="card-head"><h3>About</h3></div><div class="card-pad about">
+            <p>RN with nine years caring for older adults, most of it in memory care and skilled nursing. I'm known for calm, person-centered care on dementia units and for mentoring newer nurses through their first hard shifts. I'm not chasing a job — I'm open to the right team that staffs safely and treats families like partners.</p>
+          </div></div>
+
+          <div class="card"><div class="card-head"><h3>Your AI interview</h3><span class="ai-chip">${ic('spark',11,'#2E7D6B')} AI-POWERED</span></div><div class="card-pad">
+            <div class="interview">
+              <div class="screen"><div class="play">${ic('video',20,'#284237')}</div><span class="dur">6:12</span></div>
+              <div class="iv-meta">
+                <b>Completed · 5 structured questions</b>
+                <p>You recorded one AI-guided interview. Employers watch it on their own time instead of scheduling a phone screen — you never repeat yourself.</p>
+                <span class="iv-shared">${ic('check',13,'#2E7D6B')} Watched by Willowbrook · Maple Court · Pinewood</span>
+              </div>
+            </div>
+          </div></div>
+
+          <div class="card"><div class="card-head"><h3>Experience</h3></div><div class="card-pad">
+            <div class="exp"><div class="ico">${ic('home',20,'#5C7C6B')}</div><div class="ex-body"><h4>Charge Nurse, Memory Care Unit</h4><div class="ex-emp">Cedar Grove Senior Living <span class="yr">· 2021 – present</span></div><ul><li>Lead a 24-bed dementia care unit across day shift, supervising 6 CNAs and 2 LPNs.</li><li>Cut falls 22% by redesigning the evening routine and hourly rounding.</li><li>Primary point of contact for families during care-plan reviews.</li></ul></div></div>
+            <div class="exp"><div class="ico">${ic('plus',20,'#5C7C6B')}</div><div class="ex-body"><h4>Staff RN, Skilled Nursing &amp; Rehab</h4><div class="ex-emp">Riverbend Post-Acute <span class="yr">· 2017 – 2021</span></div><ul><li>Managed post-acute recovery for 15–18 patients, wound care and med administration.</li><li>Charge coverage on weekends; trained 11 new grads through orientation.</li></ul></div></div>
+            <div class="exp"><div class="ico">${ic('plus',20,'#5C7C6B')}</div><div class="ex-body"><h4>Staff RN, Med-Surg / Telemetry</h4><div class="ex-emp">Pinewood Community Hospital <span class="yr">· 2015 – 2017</span></div><ul><li>Built foundational acute-care skills on a 32-bed med-surg/tele floor.</li></ul></div></div>
+          </div></div>
+
+          <div class="card"><div class="card-head"><h3>Specialties &amp; skills</h3></div><div class="card-pad"><div class="chips">
+            <span class="chip">Memory &amp; dementia care</span><span class="chip">Geriatric nursing</span><span class="chip">Skilled nursing</span><span class="chip">Wound care</span><span class="chip">Med administration</span><span class="chip">Care-plan leadership</span><span class="chip">Family communication</span><span class="chip">New-grad mentorship</span><span class="chip">Fall prevention</span>
+          </div></div></div>
+
+          <div class="card"><div class="card-head"><h3>Continuing education — free</h3><span class="ai-chip free-chip">${ic('spark',11,'#fff')} FREE · AI</span></div><div class="card-pad">
+            <p class="ceu-note">Olerra's AI recommends CEUs for your role and tracks every hour toward your license cycle — always at no cost to you.</p>
+            <div class="ceu">
+              <div class="cic">${ic('book',18,'#5C7C6B')}</div>
+              <div class="cbody"><b>Dementia Care Best Practices</b><span class="crec">AI-RECOMMENDED</span><div>4.0 CEU hrs · geriatric focus</div></div>
+              <div class="cright"><div class="cdone">${ic('check',12,'#2E7D6B')} DONE</div><div class="cbar"><i style="width:100%"></i></div></div>
+            </div>
+            <div class="ceu">
+              <div class="cic">${ic('book',18,'#5C7C6B')}</div>
+              <div class="cbody"><b>Fall Prevention in Senior Care</b><span class="crec">AI-RECOMMENDED</span><div>3.0 CEU hrs · in progress</div></div>
+              <div class="cright"><div class="cbar"><i style="width:60%"></i></div><div style="font-family:'Space Mono';font-size:10.5px;color:var(--ink-faint);margin-top:5px">1.8 / 3.0 hrs</div></div>
+            </div>
+            <div class="ceu">
+              <div class="cic">${ic('book',18,'#5C7C6B')}</div>
+              <div class="cbody"><b>Medication Safety &amp; Documentation</b><div>2.0 CEU hrs · recommended next</div></div>
+              <div class="cright"><button class="cfree" onclick="toast('Starting your free AI-driven course.')">Start free</button></div>
+            </div>
+          </div></div>
+
+          <div class="card"><div class="card-head"><h3>Education &amp; credentials</h3></div><div class="card-pad">
+            <div class="exp" style="padding-top:0"><div class="ico">${ic('cap',20,'#5C7C6B')}</div><div class="ex-body"><h4>BSN, Bachelor of Science in Nursing</h4><div class="ex-emp">Georgia State University <span class="yr">· 2015</span></div></div></div>
+            <div class="exp" style="padding-bottom:0"><div class="ico">${ic('shield',20,'#5C7C6B')}</div><div class="ex-body"><h4>Active certifications</h4><div class="ex-emp" style="margin-bottom:0"><span class="mono" style="font-size:13px">RN-GA · BLS · ACLS · CDP (Certified Dementia Practitioner)</span></div></div></div>
+          </div></div>
+
+          <div class="card"><div class="card-head"><h3>What I'm open to</h3></div><div class="card-pad"><div class="pref-grid">
+            <div class="pref"><div class="pk">Setting</div><div class="pv">Senior care · Skilled nursing</div></div>
+            <div class="pref"><div class="pk">Shift</div><div class="pv">Day · No nights</div></div>
+            <div class="pref"><div class="pk">Type</div><div class="pv">Full-time, permanent</div></div>
+            <div class="pref"><div class="pk">Pay expectation</div><div class="pv">$42 – $48 / hr</div></div>
+            <div class="pref"><div class="pk">Commute</div><div class="pv">Within 25 mi of Atlanta</div></div>
+            <div class="pref"><div class="pk">Start</div><div class="pv">4 weeks' notice</div></div>
+          </div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="modal-root"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ---------- icon helper ---------- */
+function ic(name,size,color){
+  size=size||18;color=color||'#5C7C6B';
+  const s='width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="'+color+'" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"';
+  const P={
+    check:'<path d="M20 6 9 17l-5-5"/>',
+    chat:'<path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8z"/>',
+    shield:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>',
+    tag:'<path d="M20.59 13.41 13.42 20.6a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.2"/>',
+    grid:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+    home:'<path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/>',
+    doc:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h6"/>',
+    users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
+    search:'<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+    id:'<rect x="2" y="4" width="20" height="16" rx="2"/><circle cx="9" cy="10" r="2.5"/><path d="M14 9h4M14 13h4M5 16c.7-1.6 2-2.5 4-2.5s3.3.9 4 2.5"/>',
+    plus:'<path d="M8 6h8M8 10h8M8 14h5"/><rect x="4" y="3" width="16" height="18" rx="2"/>',
+    cap:'<path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1 2.5 2.5 6 2.5s6-1.5 6-2.5v-5"/>',
+    clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    video:'<rect x="2" y="6" width="14" height="12" rx="2.2"/><path d="m16 10 6-3v10l-6-3z"/>',
+    book:'<path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v18H6.5A2.5 2.5 0 0 0 4 22.5z"/><path d="M8 7h8M8 11h6"/>',
+    scan:'<path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="m9 12 2 2 4-4"/>',
+    spark:'<path d="M12 2.5 13.8 8 19.5 9.5 13.8 11 12 16.5 10.2 11 4.5 9.5 10.2 8z"/><path d="M19 15l.7 2.1L22 18l-2.3.9L19 21l-.7-2.1L16 18l2.3-.9z"/>'
+  };
+  return '<svg '+s+'>'+(P[name]||'')+'</svg>';
+}
+
+/* ---------- DATA ---------- */
+const JOBS=[
+  {id:'j1',title:'Registered Nurse — Memory Care',emp:'Willowbrook Senior Living',disc:'RN',setting:'Senior Care',shift:'Day · 7a–7p',type:'Full-time',pay:'$44–$50',per:'/hr',wedge:true,
+    desc:'Lead person-centered care on our 28-bed memory care unit. You set the tone for a calm, dignified day — for residents living with dementia and for the CNAs who look to you.',
+    reqs:['Active RN license (GA) · BLS','2+ yrs geriatric or memory care preferred','Comfortable leading a small care team','CDP a plus, not required']},
+  {id:'j2',title:'Licensed Practical Nurse — Skilled Nursing',emp:'Cedar Grove Post-Acute',disc:'LPN',setting:'Post-Acute',shift:'Day or Eve',type:'Full-time',pay:'$30–$36',per:'/hr',
+    desc:'Deliver hands-on skilled nursing — med passes, wound care, and daily assessments — on a busy SNF floor where the team actually has your back.',
+    reqs:['Active LPN license (GA) · BLS','SNF or LTC experience preferred','Strong med administration skills']},
+  {id:'j3',title:'Nurse Practitioner — Geriatric Primary Care',emp:'Brightside Outpatient Clinic',disc:'NP',setting:'Outpatient',shift:'Mon–Fri · Clinic',type:'Full-time',pay:'$120k–$138k',per:'/yr',
+    desc:'Run your own geriatric primary-care panel in a calm outpatient clinic. No nights, no weekends — just continuity of care for older adults who know your name.',
+    reqs:['Active NP license · ANCC/AANP board cert','Geriatric or family practice focus','DEA registration','2+ yrs autonomous practice']},
+  {id:'j4',title:'Physical Therapist — Home Health',emp:'Hearthside Home Health',disc:'PT',setting:'Home Health',shift:'Flexible · Field',type:'Full-time or PRN',pay:'$48–$58',per:'/hr',
+    desc:'Bring rehab into people\'s homes across the metro. You own your schedule and your visit list — we handle the routing so you spend time with patients, not in traffic.',
+    reqs:['Active PT license (GA)','Home health experience a plus','Reliable transportation','OASIS familiarity preferred']},
+  {id:'j5',title:'Occupational Therapist — Inpatient Rehab',emp:'Riverbend Rehabilitation',disc:'OT',setting:'Post-Acute',shift:'Day',type:'Full-time',pay:'$40–$47',per:'/hr',
+    desc:'Help post-acute patients rebuild the skills of daily life on our inpatient rehab unit — stroke, ortho, and deconditioning recovery with a tight interdisciplinary team.',
+    reqs:['Active OT license (GA) · BLS','Inpatient rehab experience preferred','Comfortable with adaptive equipment']},
+  {id:'j6',title:'Speech-Language Pathologist — Senior Living',emp:'Willowbrook Senior Living',disc:'ST',setting:'Senior Care',shift:'Part-time · Day',type:'Part-time',pay:'$42–$50',per:'/hr',wedge:true,
+    desc:'Support swallowing and communication for residents in assisted living and memory care. A part-time role with a warm team that values your clinical judgment.',
+    reqs:['Active SLP license (GA) · CCC-SLP','Dysphagia management experience','Geriatric population comfort']},
+  {id:'j7',title:'Registered Nurse — Med-Surg / Telemetry',emp:'Pinewood Community Hospital',disc:'RN',setting:'Hospital',shift:'Nights · 7p–7a',type:'Full-time',pay:'$40–$52',per:'/hr',
+    desc:'Join a 32-bed med-surg/tele floor at a community hospital that knows your name. A second, dependable pipeline for a hospital that won\'t over-rely on any one source.',
+    reqs:['Active RN license (GA) · BLS · ACLS','1+ yr acute-care experience','Telemetry comfort','Night differential included']},
+  {id:'j8',title:'Acute Care Nurse Practitioner — Med-Surg',emp:'Pinewood Community Hospital',disc:'APRN',setting:'Hospital',shift:'Days · Rotating',type:'Full-time',pay:'$128k–$145k',per:'/yr',
+    desc:'Round on med-surg patients alongside the hospitalist team at a regional community hospital. Real autonomy, real support, and a name you\'ll be glad to know.',
+    reqs:['Active APRN license · AGACNP board cert','Inpatient/acute experience','DEA registration','BLS · ACLS']},
+  {id:'j9',title:'Registered Nurse — Assisted Living',emp:'Maple Court Senior Care',disc:'RN',setting:'Senior Care',shift:'Day · Weekends off',type:'Full-time',pay:'$42–$48',per:'/hr',wedge:true,
+    desc:'Be the clinical anchor for a 60-resident assisted living community. Med oversight, family communication, and the kind of steady days that don\'t burn you out.',
+    reqs:['Active RN license (GA) · BLS','Assisted living or LTC preferred','Strong communication with families']}
+];
+
+const CANDIDATES=[
+  {name:'Maria Delgado',init:'MD',color:'#284237',role:'RN, BSN · Geriatric & Memory Care',loc:'Atlanta, GA · 9 yrs',ver:[['ok','License GA'],['ok','CEU 30/30'],['ok','Compliance clear']],specs:['Memory care','Skilled nursing','Charge experience','Day shift'],featured:true},
+  {name:'Renée Thomas',init:'RT',color:'#6E8FA6',role:'LPN · Skilled Nursing',loc:'Decatur, GA · 6 yrs',ver:[['ok','License GA'],['ok','CEU 24/24'],['ok','Compliance clear']],specs:['SNF / LTC','Med administration','Wound care']},
+  {name:'Devon Okafor',init:'DO',color:'#B07CB0',role:'PT, DPT · Home Health',loc:'Marietta, GA · 8 yrs',ver:[['ok','License GA'],['ok','CEU current'],['warn','BG in review']],specs:['Home health','OASIS','Geriatric rehab']},
+  {name:'Priya Nair',init:'PN',color:'#C0915C',role:'NP · Geriatric Primary Care',loc:'Sandy Springs, GA · 11 yrs',ver:[['ok','License GA'],['ok','Board cert'],['ok','DEA active']],specs:['Outpatient','Geriatrics','Panel management']},
+  {name:'Marcus Webb',init:'MW',color:'#5C8C7A',role:'OT · Inpatient Rehab',loc:'Atlanta, GA · 5 yrs',ver:[['ok','License GA'],['ok','CEU current'],['ok','BLS']],specs:['Stroke recovery','Adaptive equipment','Inpatient']},
+  {name:'Hannah Cole',init:'HC',color:'#A66B6B',role:'RN · Med-Surg / Telemetry',loc:'Atlanta, GA · 4 yrs',ver:[['ok','License GA'],['ok','ACLS'],['ok','CEU current']],specs:['Med-surg','Telemetry','Nights OK']}
+];
+
+/* inbound interest shown to Maria — employers reaching out to her */
+const INTEREST=[
+  {id:'i1',emp:'Willowbrook Senior Living',init:'WS',color:'#D5876B',role:'Registered Nurse — Memory Care',setting:'Senior Care',when:'2h ago',new:true,
+    from:'Asha Bennett, Director of Nursing',
+    msg:"Maria — your dementia-care background is exactly what our memory care unit needs, and I love that you led falls down 22% at Cedar Grove. We staff 1:7 on days and protect your nurse-to-CNA ratio. Would you be open to a quick call this week? — a real human, not a bot.",
+    offer:[['Pay','$44–$50 / hr'],['Shift','Day · no nights'],['Setting','Memory care'],['Start','Flexible']]},
+  {id:'i2',emp:'Maple Court Senior Care',init:'MC',color:'#5C8C7A',role:'Registered Nurse — Assisted Living',setting:'Senior Care',when:'Yesterday',new:true,
+    from:'Tom Reilly, Administrator',
+    msg:"We're a 60-resident assisted living community and your family-communication strengths jumped out. Weekends are off here and the days are steady. I'd love to tell you more whenever suits you.",
+    offer:[['Pay','$42–$48 / hr'],['Shift','Day · weekends off'],['Setting','Assisted living'],['Start','4 wks ok']]},
+  {id:'i3',emp:'Pinewood Community Hospital',init:'PC',color:'#6E8FA6',role:'Registered Nurse — Med-Surg / Telemetry',setting:'Hospital',when:'2 days ago',new:true,
+    from:'Dana Cruz, Nurse Manager',
+    msg:"I saw you started your career on our med-surg floor — would love to bring you back. If days aren't a fit we can talk flex scheduling. Either way I'll always reply; you won't get ghosted here.",
+    offer:[['Pay','$40–$52 / hr'],['Shift','Negotiable'],['Setting','Med-surg / tele'],['Start','Flexible']]}
+];
+
+/* ---------- view router ---------- */
+function go(v){
+  document.getElementById('modal-root').innerHTML='';
+  ['landing','login','employer','clinician'].forEach(x=>{
+    document.getElementById('view-'+x).classList.toggle('hidden',x!==v);
+  });
+  window.scrollTo(0,0);
+}
+function enter(role){ go(role); if(role==='employer'){renderJobs();renderCands();} else {renderInterest();} }
+
+/* ---------- employer tabs ---------- */
+function empTab(id){
+  ['emp-dash','emp-jobs','emp-cand','emp-msgs'].forEach(t=>document.getElementById(t).classList.toggle('hidden',t!==id));
+  document.querySelectorAll('#emp-nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===id));
+  window.scrollTo(0,0);
+}
+function cliTab(id){
+  ['cli-inbox','cli-profile'].forEach(t=>document.getElementById(t).classList.toggle('hidden',t!==id));
+  document.querySelectorAll('#cli-nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===id));
+  window.scrollTo(0,0);
+}
+
+/* ---------- render jobs ---------- */
+let jobFilterVal='all', jobSearch='';
+function jobCard(j){
+  const tags=`<span class="tg setting">${ic('home',13,'#2E7D6B')}${j.setting}</span><span class="tg">${j.shift}</span><span class="tg">${j.type}</span>`;
+  const reqs=j.reqs.map(r=>'<li>'+r+'</li>').join('');
+  return `<div class="job" data-setting="${j.setting}" data-blob="${(j.title+' '+j.emp+' '+j.disc+' '+j.setting).toLowerCase()}">
+    <div class="job-top">
+      <div><div class="job-title">${j.title}</div><div class="job-emp"><span class="disc-tag">${j.disc}</span> ${j.emp} ${j.wedge?'· <span style="color:var(--clay-deep);font-weight:600">launch wedge</span>':''}</div></div>
+      <div class="job-pay"><div class="amt">${j.pay}</div><div class="per">${j.per} · transparent</div></div>
+    </div>
+    <div class="job-tags">${tags}</div>
+    <div class="job-desc">${j.desc}</div>
+    <div class="job-desc" style="margin-bottom:0"><b style="color:var(--ink);font-size:13px">Looking for:</b><ul style="margin:6px 0 0;padding-left:18px;font-size:13.5px">${reqs}</ul></div>
+    <div class="job-foot">
+      <span class="job-status"><span class="live-dot"></span>Live · 4 verified clinicians fit</span>
+      <div class="job-actions"><button class="btn btn-primary btn-sm" onclick="reachOut('${j.emp.replace(/'/g,'')}')">Reach out to clinicians</button><button class="btn btn-ghost btn-sm">Edit</button></div>
+    </div>
+  </div>`;
+}
+function renderJobs(){ document.getElementById('joblist').innerHTML=JOBS.map(jobCard).join(''); }
+function jobFilter(f){ jobFilterVal=f; document.querySelectorAll('[data-f]').forEach(b=>b.classList.toggle('on',b.dataset.f===f)); applyJobFilter(); }
+function filterJobs(v){ jobSearch=v.toLowerCase(); applyJobFilter(); }
+function applyJobFilter(){
+  document.querySelectorAll('#joblist .job').forEach(el=>{
+    const okSet = jobFilterVal==='all' || el.dataset.setting===jobFilterVal;
+    const okSearch = !jobSearch || el.dataset.blob.includes(jobSearch);
+    el.style.display = (okSet&&okSearch)?'':'none';
+  });
+}
+
+/* ---------- render candidates ---------- */
+function candCard(c){
+  const v=c.ver.map(([t,l])=>`<span class="vchip ${t}">${t==='ok'?ic('check',11,'#2E7D6B'):ic('clock',11,'#BD8A2E')}${l}</span>`).join('');
+  const sp=c.specs.map(s=>'<span class="sp">'+s+'</span>').join('');
+  return `<div class="cand">
+    <div class="cand-top"><div class="av" style="background:${c.color}">${c.init}</div><div><h3>${c.name}</h3><div class="role">${c.role}</div><div class="loc">${c.loc}</div></div></div>
+    <div class="verbar">${v}</div>
+    <div class="cand-specs">${sp}</div>
+    <button class="btn btn-clay btn-block btn-sm" onclick="reachOut('${c.name}')">Reach out${c.featured?' →':''}</button>
+  </div>`;
+}
+function renderCands(){
+  document.getElementById('candgrid').innerHTML=CANDIDATES.map(candCard).join('');
+  document.getElementById('dash-cands').innerHTML='<div class="cand-grid" style="grid-template-columns:1fr">'+CANDIDATES.slice(0,2).map(candCard).join('')+'</div>';
+}
+function reachOut(name){ toast('Interest sent to '+name+' — a real person on your team will follow up.'); }
+
+/* ---------- render interest (clinician inbox) ---------- */
+let yesCount=0;
+function suitorCard(s){
+  const offer=s.offer.map(([k,v])=>`<div class="o"><span class="ok2">${k}</span><span class="ov">${v}</span></div>`).join('');
+  return `<div class="suitor ${s.new?'is-new':''}" id="suitor-${s.id}">
+    <div class="suitor-top">
+      <div class="emp-av" style="background:${s.color}">${s.init}</div>
+      <div class="st-meta"><div class="pursue">${ic('check',11,'#B4654A')} ${s.emp} is reaching out to you</div><h4>${s.role}</h4><div class="emp">${s.setting} · verified employer</div></div>
+      <div class="when">${s.when}</div>
+    </div>
+    <div class="msg"><div class="from">${s.from}<span class="human">REAL PERSON</span></div>${s.msg}</div>
+    <div class="iv-shared" style="margin:-2px 0 14px">${ic('video',13,'#2E7D6B')} ${s.emp} watched your AI interview &nbsp;·&nbsp; ${ic('scan',12,'#2E7D6B')} viewed your AI-verified profile</div>
+    <div class="offer-row">${offer}</div>
+    <div class="suitor-actions" id="act-${s.id}">
+      <button class="tapyes" onclick="tapYes('${s.id}','${s.emp.replace(/'/g,'')}')">${ic('check',16,'#fff')} Tap yes</button>
+      <button class="passbtn" onclick="pass('${s.id}')">Not right now</button>
+      <span style="margin-left:auto;font-family:'Space Mono';font-size:11px;color:var(--ink-faint)">No application needed</span>
+    </div>
+  </div>`;
+}
+function renderInterest(){ document.getElementById('interest').innerHTML=INTEREST.map(suitorCard).join(''); updateCliStats(); }
+function updateCliStats(){
+  const open=document.querySelectorAll('#interest .suitor:not(.done)').length;
+  document.getElementById('stat-open').textContent=open;
+  document.getElementById('stat-yes').textContent=yesCount;
+  document.getElementById('inbox-badge').textContent=open||'';
+  document.getElementById('inbox-badge').style.display=open?'':'none';
+}
+function tapYes(id,emp){
+  yesCount++;
+  const card=document.getElementById('suitor-'+id);
+  card.classList.add('done');card.classList.remove('is-new');
+  document.getElementById('act-'+id).innerHTML='<span class="matched">'+ic('check',15,'#2E7D6B')+'It\'s a match — '+emp+' is replying now</span><span style="margin-left:auto;font-family:\'Space Mono\';font-size:11px;color:var(--verified)">human reply incoming</span>';
+  updateCliStats();
+  showMatch(emp);
+}
+function pass(id){
+  const card=document.getElementById('suitor-'+id);
+  card.classList.add('done');card.classList.remove('is-new');
+  document.getElementById('act-'+id).innerHTML='<span style="color:var(--ink-faint);font-size:13.5px;display:flex;align-items:center;gap:8px">'+ic('check',14,'#7C8C82')+'Passed — they\'ll get a kind note, not silence.</span>';
+  updateCliStats();
+  toast('Passed politely. No ghosting on Olerra — they get a real reply.');
+}
+function showMatch(emp){
+  document.getElementById('modal-root').innerHTML=`<div class="modal-bg" onclick="if(event.target===this)closeModal()"><div class="modal">
+    <div class="mic">${ic('check',30,'#2E7D6B')}</div>
+    <h3>It's a match.</h3>
+    <p>You tapped yes to <span class="modal-emp">${emp}</span>. A real person on their team is picking up the conversation now — not a bot, and you won't be ghosted.</p>
+    <button class="btn btn-primary btn-block" onclick="closeModal()">Got it</button>
+  </div></div>`;
+}
+function closeModal(){ document.getElementById('modal-root').innerHTML=''; }
+
+/* ---------- hydrate static icon placeholders ---------- */
+function hydrateIcons(){
+  ['view-landing','view-login','view-employer','view-clinician'].forEach(id=>{
+    const el=document.getElementById(id);
+    el.innerHTML=el.innerHTML.replace(/\$\{ic\(([^)]*)\)\}/g,(m,args)=>{
+      try{ return new Function('ic','return ic('+args+')')(ic); }catch(e){ return ''; }
+    });
+  });
+}
+document.addEventListener('DOMContentLoaded',hydrateIcons);
+
+/* ---------- toast ---------- */
+let toastT;
+function toast(msg){
+  const t=document.getElementById('toast');
+  t.innerHTML=ic('check',16,'#9FD9BC')+'<span>'+msg+'</span>';
+  t.classList.add('show');clearTimeout(toastT);
+  toastT=setTimeout(()=>t.classList.remove('show'),3400);
+}
+</script>
+</body>
+</html>
